@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario pacientes</title>
+    <style>
+        body {
+            background-color: lightgray;
+            color: black;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+        }
+
+        input,
+        textarea {
+            padding: 5px;
+            margin: 5px, 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: lightslategray;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Formulario registro de pacientes</h1>
+    <form action="procesar.php" method="POST">
+        <label>
+            Ingrese su nombre:
+            <input type="text" name="nombre" required>
+        </label>
+        <br>
+        <label>
+            Ingrese su apellido:
+            <input type="text" name="apellido" required>
+        </label>
+        <br>
+        <label>
+            Ingrese su RUT (Sin puntos y con guión):
+            <input type="text" placeholder="Ej: 11.111.111-k" pattern="[0-9]+-[0-9kK]" name="rut" required>
+        </label>
+        <br>
+        <label>
+            Ingrese su sexo: <br>
+            <input type="radio" name="sexo" value="Masculino" required>
+            Masculino
+        </label>
+        <br>
+        <label>
+            <input type="radio" name="sexo" value="Femenino" required>
+            Femenino
+        </label>
+        <br>
+        <label>
+            Ingrese su dirección:
+            <input type="text" name="direccion" pattern="[a-zA-Z0-9\s\-\.\,\#]+" required>
+        </label>
+        <br>
+        <label>
+            Ingrese su teléfono:
+            <input type="tel" name="telefono" placeholder="Ej: +56973282331" required>
+        </label>
+        <br>
+        <label>
+            Ingrese su correo electrónico:
+            <input type="email" name="correo" placeholder="Ej: ejemplo@correo.cl" required>
+        </label>
+        <br>
+        <br>
+        <label>
+            Motivo de consulta:
+            <br>
+            <textarea name="motivo" cols="50" rows="10" placeholder="Por favor, escriba el motivo de su consulta..."
+                required></textarea>
+        </label>
+        <br>
+        <br>
+        <button type="submit">Reservar hora</button>
+    </form>
+</body>
+
+</html>
